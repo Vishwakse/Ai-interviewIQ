@@ -13,10 +13,103 @@ import dns from 'node:dns'
 import { profile } from 'node:console'
 import interviewSocket from './sockets/interviewSocket.js'
 import { socketMiddleware } from './middlewares/socketMiddleware.js'
+// import multer from 'multer'
+// // import { Transform } from 'stream';
+
+// import path from 'path';
+// import fs from 'fs';
+// import { Readable, Transform } from 'stream'
+// import { pipeline } from 'stream/promises'
+
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 dotenv.config()
 
 const app=express()
+// const upload=multer({storage:multer.memoryStorage()})//uses for RAM storage
+
+
+// app.post("/upload",upload.single("screenshot"),async (req,res)=>{
+// console.log(req.file,"file uploaded")
+// const folder="./photos"
+
+// if(!fs.existsSync(folder)){
+//     fs.mkdirSync(folder)
+// }
+// try{
+//     const timeStamp = `${Date.now()}-${req.file.originalname}`
+
+//     console.log(timeStamp,"timeStamp")
+//     const destination=path.join(folder, timeStamp);
+
+//     console.log(destination,"destination")
+
+
+
+//     const readableStream = Readable.from(req.file.buffer);
+//     const writableStream = fs.createWriteStream(destination); 
+    
+//     await pipeline (readableStream, writableStream);
+
+//     res.status(201).json({ 
+//         message: 'ok',
+//         filename:timeStamp
+//      });
+    
+// }catch(err){
+//     console.error(err);
+//     res.status(500).json({ message: 'Error uploading file' });
+// }
+// })
+
+
+// app.post("/transform",async(req,res)=>{
+
+//     try{
+//         const transformStream = new Transform({
+//         transform : (chunk,encoding,cb)=>{
+
+//             const upperCaseChunk = chunk.toString().toUpperCase()
+//             console.log(upperCaseChunk,'upper case chunk')
+
+//             cb(null,upperCaseChunk)
+
+//         }
+//     })
+
+
+//     const readStream = fs.createReadStream("students.txt","utf-8")
+
+//     const writeStream = fs.createWriteStream("studentsInUpperCase.txt")
+
+//     await pipeline(
+//         readStream,
+//         transformStream,
+//         writeStream,
+//         (err)=>{
+
+//             if(err){
+
+//                 console.log(err,'error in callback')
+//             }else{
+//                 console.log("no error")
+//             }
+//             // throw new Error(err)
+//         }
+//     )
+
+
+//     res.status(201).json({message : "Transformed"})
+
+//     }catch(err){
+
+//         console.log(err,'error ')
+//         res.status(500).json({message : "Cannor transform"})
+//     }
+
+    
+// })
+
+
 
 app.use(cors())
 app.use(express.json())

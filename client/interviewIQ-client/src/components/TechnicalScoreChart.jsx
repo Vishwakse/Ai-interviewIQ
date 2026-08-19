@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import {
   CartesianGrid,
   Legend,
@@ -7,21 +7,24 @@ import {
   ResponsiveContainer,
   Tooltip,
   XAxis,
-  YAxis,
+  YAxis, 
 } from 'recharts'
 import moment from 'moment'
+import { UserProvider } from './ContextProvider'
 
-function TechnicalScoreChart({ interviewData }) {
+function TechnicalScoreChart() {
 
-  if (!interviewData?.length) {
+  const {allInterviews} = useContext(UserProvider)
+
+  if (!allInterviews?.length) {
     return (
-      <div className="h-[320px] flex items-center justify-center text-slate-500">
+      <div className="h-[320px] flex items-center justify-center text-slate-400">
         No interview data available
       </div>
     )
   }
 
-  const data = interviewData.map((interview) => ({
+  const data = allInterviews.map((interview) => ({
     technicalScore: interview.technicalScore,
     date: moment(interview.startedAt).format("DD MMM")
   }))
@@ -43,19 +46,19 @@ function TechnicalScoreChart({ interviewData }) {
 
           <CartesianGrid
             strokeDasharray="4 4"
-            stroke="#E2E8F0"
+            stroke="rgba(255,255,255,0.08)"
           />
 
           <XAxis
             dataKey="date"
-            tick={{ fill: "#64748B", fontSize: 12 }}
+            tick={{ fill: "#94a3b8", fontSize: 12 }}
             tickLine={false}
             axisLine={false}
           />
 
           <YAxis
             domain={[0, 10]}
-            tick={{ fill: "#64748B", fontSize: 12 }}
+            tick={{ fill: "#94a3b8", fontSize: 12 }}
             tickLine={false}
             axisLine={false}
           />
@@ -63,14 +66,18 @@ function TechnicalScoreChart({ interviewData }) {
           <Tooltip
             contentStyle={{
               borderRadius: "12px",
-              border: "1px solid #CBD5E1",
-              boxShadow: "0 10px 25px rgba(0,0,0,.08)"
+              border: "1px solid rgba(255,255,255,0.1)",
+              background: "#12181B",
+              boxShadow: "0 10px 25px rgba(0,0,0,.4)",
+              color: "#f1f5f9"
             }}
+            labelStyle={{ color: "#f1f5f9" }}
           />
 
           <Legend
             wrapperStyle={{
-              paddingTop: 10
+              paddingTop: 10,
+              color: "#cbd5e1"
             }}
           />
 
@@ -78,17 +85,17 @@ function TechnicalScoreChart({ interviewData }) {
             type="monotone"
             dataKey="technicalScore"
             name="Technical Score"
-            stroke="#2563EB"
+            stroke="#2dd4bf"
             strokeWidth={3}
             dot={{
               r: 5,
-              fill: "#2563EB",
-              stroke: "#ffffff",
+              fill: "#2dd4bf",
+              stroke: "#0F1417",
               strokeWidth: 2
             }}
             activeDot={{
               r: 8,
-              fill: "#2563EB"
+              fill: "#2dd4bf"
             }}
           />
 

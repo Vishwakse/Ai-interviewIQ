@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import {
   Cell,
   Legend,
@@ -8,18 +8,20 @@ import {
   Sector,
   Tooltip,
 } from 'recharts'
+import { UserProvider } from './ContextProvider'
 
-function SkillsChart({ interviewData }) {
+function SkillsChart() {
+  const {allInterviews} = useContext(UserProvider)
 
-  if (!interviewData?.length) {
+  if (!allInterviews?.length) {
     return (
-      <div className="h-[320px] flex items-center justify-center text-slate-500">
+      <div className="h-[320px] flex items-center justify-center text-slate-400">
         No interview data available
       </div>
     )
   }
 
-  const latestInterview = interviewData[interviewData.length - 1]
+  const latestInterview = allInterviews[allInterviews.length - 1]
 
   const data = [
     {
@@ -34,7 +36,7 @@ function SkillsChart({ interviewData }) {
     },
   ]
 
-  const COLORS = ["#2563EB", "#EF4444"]
+  const COLORS = ["#2dd4bf", "#f87171"]
 
   const RADIAN = Math.PI / 180
 
@@ -71,9 +73,9 @@ function SkillsChart({ interviewData }) {
     <text
       x={x}
       y={y}
-      fill="#fff"
+      fill="#0F1417"
       fontSize={14}
-      fontWeight="600"
+      fontWeight="700"
       textAnchor="middle"
       dominantBaseline="middle"
     >
@@ -100,13 +102,13 @@ function SkillsChart({ interviewData }) {
   const item = payload[0].payload;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl shadow-lg p-4 max-w-xs">
+    <div className="bg-[#12181B] border border-white/10 rounded-xl shadow-2xl p-4 max-w-xs">
 
-      <h3 className="font-semibold text-slate-800 mb-2">
+      <h3 className="font-semibold text-white mb-2">
         {item.name}
       </h3>
 
-      <p className="text-sm text-slate-500 mb-3">
+      <p className="text-sm text-slate-400 mb-3">
         Total: {item.value}
       </p>
 
@@ -116,7 +118,7 @@ function SkillsChart({ interviewData }) {
           item.skills.map((skill, index) => (
             <div
               key={index}
-              className="bg-slate-100 rounded-md px-2 py-1 text-sm text-slate-700"
+              className="bg-white/5 border border-white/10 rounded-md px-2 py-1 text-sm text-slate-200"
             >
               • {skill}
             </div>
@@ -167,6 +169,7 @@ function SkillsChart({ interviewData }) {
             iconType="circle"
             wrapperStyle={{
               paddingTop: 20,
+              color: "#cbd5e1",
             }}
           />
 

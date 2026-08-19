@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* Tell Tailwind that .dark enables dark variants */
+@custom-variant dark (&:where(.dark, .dark *));

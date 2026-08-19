@@ -1,11 +1,15 @@
 export const navItems = [
     {
+        name :"Home",
+        path : "/"
+    },
+    {
         name:"Dashboard",
-        path:"/"
+        path:"/dashboard"
     },
     {
         name:"New Interview",
-        path:"/new-interview"
+        path:"/interview/setup"
     },
     {
         name:"History",
